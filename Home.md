@@ -31,4 +31,12 @@ Welcome to the upgraded-octo-guacamole wiki!
   * Permissions: search for the policy that was just created and check the box next to it
 4. [Create an EC2 instance for CodeDeploy](https://docs.aws.amazon.com/codedeploy/latest/userguide/instances-ec2-create.html#instances-ec2-create-console)
   * Use the IAM instance role created above
-5. 
+  * Advanced Details: Add the script to install the code deploy agent upon launch (as described in the link above)
+  * Add Tags: Key: Name, Value: <pick a name>
+  * Configure the security group
+5. [Verify the CodeDeploy agent is running](https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-verify.html)
+6. [Create a CodeDeploy application and deployment group](https://docs.aws.amazon.com/codedeploy/latest/userguide/tutorials-github-create-application.html)
+  * CodeDeploy -> Create Application
+  * Platform: EC2
+  * Environment Configuration: EC2 Instances -> Key: Name Value: <name picked in step 4 above>
+  * Service Role: select the service role created in step 2.
