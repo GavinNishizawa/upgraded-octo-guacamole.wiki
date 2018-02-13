@@ -40,3 +40,19 @@ Welcome to the upgraded-octo-guacamole wiki!
   * Platform: EC2
   * Environment Configuration: EC2 Instances -> Key: Name Value: <name picked in step 4 above>
   * Service Role: select the service role created in step 2.
+7. [Create an AppSpec file](https://docs.aws.amazon.com/codedeploy/latest/userguide/application-revisions-appspec-file.html?icmpid=docs_acd_console)
+  * specify files, hooks, and scripts
+  * place in root directory of project
+  * create a `server-scripts` directory (named as desired) to hold scripts to manage the deployment on the EC2 instance
+  * create the necessary scripts and reference them in the AppSpec file for CodeDeploy to execute
+8. Make an initial deployment
+  * Configure `.travis.yml` to reference private AWS info via environment variables
+  * Set the environment variables in the Travis CI repository settings
+  * See Travis CI Docs [for CodeDeploy](https://docs.travis-ci.com/user/deployment/codedeploy/) and [for S3](https://docs.travis-ci.com/user/deployment/s3/) for more details
+  * If deploying from Github, manually deploy in AWS console
+    * Sign in to Github to allow access to the account
+  * If deploying from S3
+    * create the bucket and set up Travis CI to first deploy to S3
+    * then set travis up to deploy to codedeploy with the S3 bucket info
+
+With everything configured correctly, a push to a branch should trigger Travis CI to run your tests, build, and deploy to AWS CodeDeploy, stopping if an error occurs at any point along the way.
